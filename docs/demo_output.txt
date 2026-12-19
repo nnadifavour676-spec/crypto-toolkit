@@ -1,0 +1,53 @@
+
+================================================================
+1. AES-256-GCM authenticated encryption (random IV per message)
+================================================================
+plaintext        : Account 0012345678 balance: 1,250,000 NGN
+ciphertext #1    : QUdDTTHSWY5i8s4USZ8uOU1tz44GRiVyqGmXEVfZ7P+NkXNOU8gbBd5OWjyi ...
+ciphertext #2    : QUdDTTEfda2cLmtBs/cSWQF15fFgO/JKb5c6lgoHt64JFZIvkCaFTpGqZAv2 ...  (same input, different IV)
+IV #1 / IV #2    : d2598e62f2ce14499f2e394d / 1f75ad9c2e6b41b3f7125901
+decrypted        : Account 0012345678 balance: 1,250,000 NGN
+tamper test      : modified ciphertext REJECTED (InvalidTag)
+
+================================================================
+2. RSA-2048 key pair + RSA-PSS digital signature
+================================================================
+key size         : 2048 bits
+fingerprint      : 1f320abe6e7a39f31520a096b5f6281c ...
+signature length : 256 bytes
+verify original  : True
+verify tampered  : False
+private key file : -----BEGIN ENCRYPTED PRIVATE KEY----- (passphrase-protected, mode 0600)
+
+================================================================
+3. bcrypt password hashing (salt + work factor)
+================================================================
+hash #1          : $2b$12$JbTx4mspLWxt5X/jeLdZfefkGjrJqyb7QzTDQtYzrjrx4FZnuNWLG
+hash #2          : $2b$12$7coOpKPatm7GUAXcvNuByeUytkttx7UW/WOeka7QJFtruWX3J/wz6  (same password, different salt)
+work factor      : 12
+correct password : True
+wrong password   : False
+
+================================================================
+4. HMAC-SHA256 message authentication
+================================================================
+tag              : 75371b0ca49510e9528a765a64089b824c06fdce35fd0fbd5510daaf0f78cda9
+verify original  : True
+verify modified  : False
+
+================================================================
+5. Key management: wrapping, rotation and re-encryption
+================================================================
+active key id    : 1 | record key id: 1
+after rotate     : active key id = 2 | old record still readable: customer record #1
+re-encrypted     : record key id = 2 | key 1 retired, ring = [2]
+persisted keyring: every key wrapped by master key (no raw keys in JSON):
+    {
+      "active": 2,
+      "keys": {
+        "2": {
+          "wrapped": "QUdDTTHLcXlW/SyllhIan3+cMLwtc9UFFwdmtD4POIu5TSPNlEugk6nkoWxT+/Yb1wxdgda+VgiPR0/CUJyIhUU=",
+          "created": 1797679975, 
+    ...
+
+All demonstrations completed successfully.

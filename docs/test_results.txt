@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/crypto-toolkit
+plugins: platformdirs-4.13.0
+collecting ... collected 28 items
+
+tests/test_crypto.py::test_aes_roundtrip PASSED                          [  3%]
+tests/test_crypto.py::test_aes_key_is_256_bit PASSED                     [  7%]
+tests/test_crypto.py::test_aes_random_iv_every_time PASSED               [ 10%]
+tests/test_crypto.py::test_aes_tamper_detected PASSED                    [ 14%]
+tests/test_crypto.py::test_aes_wrong_key_fails PASSED                    [ 17%]
+tests/test_crypto.py::test_aes_aad_binding PASSED                        [ 21%]
+tests/test_crypto.py::test_aes_password_mode PASSED                      [ 25%]
+tests/test_crypto.py::test_aes_file_roundtrip PASSED                     [ 28%]
+tests/test_crypto.py::test_rsa_is_2048 PASSED                            [ 32%]
+tests/test_crypto.py::test_rsa_rejects_weak_keys PASSED                  [ 35%]
+tests/test_crypto.py::test_rsa_sign_verify PASSED                        [ 39%]
+tests/test_crypto.py::test_rsa_tampered_message_fails PASSED             [ 42%]
+tests/test_crypto.py::test_rsa_tampered_signature_fails PASSED           [ 46%]
+tests/test_crypto.py::test_rsa_wrong_key_fails PASSED                    [ 50%]
+tests/test_crypto.py::test_rsa_pem_roundtrip PASSED                      [ 53%]
+tests/test_crypto.py::test_rsa_oaep PASSED                               [ 57%]
+tests/test_crypto.py::test_bcrypt_hash_verify PASSED                     [ 60%]
+tests/test_crypto.py::test_bcrypt_unique_salts PASSED                    [ 64%]
+tests/test_crypto.py::test_bcrypt_long_passwords_not_truncated PASSED    [ 67%]
+tests/test_crypto.py::test_bcrypt_work_factor_policy PASSED              [ 71%]
+tests/test_crypto.py::test_bcrypt_garbage_hash_is_false PASSED           [ 75%]
+tests/test_crypto.py::test_hmac PASSED                                   [ 78%]
+tests/test_crypto.py::test_hmac_known_vector PASSED                      [ 82%]
+tests/test_crypto.py::test_rotation_keeps_old_data_readable PASSED       [ 85%]
+tests/test_crypto.py::test_reencrypt_then_retire_old_key PASSED          [ 89%]
+tests/test_crypto.py::test_cannot_retire_active_key PASSED               [ 92%]
+tests/test_crypto.py::test_wrapped_export_import PASSED                  [ 96%]
+tests/test_crypto.py::test_master_key_from_env PASSED                    [100%]
+
+============================== 28 passed ==============================
