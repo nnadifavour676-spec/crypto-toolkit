@@ -1,0 +1,13 @@
+# Never commit key material or secrets
+*.pem
+*.key
+*.enc
+.env
+secrets/
+keys/
+keyring.json
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
